@@ -50,3 +50,8 @@ export const Target = (p) => <P {...p}><circle cx="12" cy="12" r="9" /><circle c
 export const Bolt = (p) => <P {...p}><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></P>;
 export const Insta = (p) => <P {...p}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h0" /></P>;
 export const Linked = (p) => <P {...p}><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 10v6M8 7v.01M12 16v-6M12 13a3 3 0 0 1 6 0v3" /></P>;
+export const Dumbbell = (p) => <P {...p}><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12" /></P>;
+export const Bag = (p) => <P {...p}><path d="M5 8h14l1 13H4zM9 8V7a3 3 0 0 1 6 0v1" /></P>;
+export const Mobile = (p) => <P {...p}><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></P>;
+export const Star = (p) => <P {...p}><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" /></P>;
+export const Scan = (p) => <P {...p}><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16" /></P>;

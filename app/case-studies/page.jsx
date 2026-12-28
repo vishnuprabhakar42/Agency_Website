@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { CtaFinal, SectionHead } from '@/components/Blocks';
 import { Arrow, Check } from '@/components/Icons';
+import GymClients from '@/components/GymClients';
 
 export const metadata = {
   title: 'Work & Case Studies: Go Unmanual',
-  description: 'How Opaks Realty, Gurugram cut lead leakage by 15% with our Lead Management System, plus selected custom software, AI and automation projects.',
+  description: 'How Opaks Realty, Gurugram cut lead leakage by 15% with our Lead Management System, Spartans Gym and Level Up Gym running on our Gym Management System, plus selected custom software, AI and automation projects.',
 };
 
 const MORE = [
@@ -77,6 +78,10 @@ export default function CaseStudiesPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="gyms" className="section-tight" style={{ paddingTop: 0, scrollMarginTop: 80 }}>
+        <div className="wrap"><GymClients link="/products/gym-management" /></div>
       </section>
 
       <section className="section paper-2">

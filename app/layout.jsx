@@ -5,9 +5,9 @@ import Reveal from '@/components/Reveal';
 import SmoothScroll from '@/components/SmoothScroll';
 
 export const metadata = {
-  title: 'Go Unmanual: Lead Management for Real Estate, HRMS & Payroll',
+  title: 'Go Unmanual: Lead Management, HRMS & Payroll, Gym Management',
   description:
-    'Go Unmanual builds a lead management system that stops real-estate lead leakage, and an HRMS that runs payroll, attendance, compliance and staffing under one roof. Plus AI CRM and bots for insurance brokers.',
+    'Go Unmanual builds a lead management system that stops real-estate lead leakage, and an HRMS that runs payroll, attendance, compliance and staffing under one roof, and a gym management system for single gyms and chains. Plus AI CRM and bots for insurance brokers.',
 };
 
 export const viewport = { themeColor: '#f4f2ed' };

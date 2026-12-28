@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { NAV, PRODUCTS } from '@/lib/site';
-import { Arrow, Chevron, Close, Menu, Home, Users } from './Icons';
+import { Arrow, Chevron, Close, Menu, Home, Users, Dumbbell } from './Icons';
 
-const productIcon = { leads: { Icon: Home, bg: 'var(--ember)' }, hr: { Icon: Users, bg: 'var(--mint)' } };
+const productIcon = { leads: { Icon: Home, bg: 'var(--ember)' }, hr: { Icon: Users, bg: 'var(--mint)' }, gym: { Icon: Dumbbell, bg: 'var(--volt)', fg: 'var(--ink)' } };
 
 export default function Nav() {
   const path = usePathname();
@@ -40,10 +40,10 @@ export default function Nav() {
               </button>
               <div className="nav-dd-panel" role="menu">
                 {PRODUCTS.map((p) => {
-                  const { Icon, bg } = productIcon[p.key];
+                  const { Icon, bg, fg } = productIcon[p.key];
                   return (
                     <Link key={p.key} href={p.href} className="dd-item" role="menuitem">
-                      <div className="dd-ico" style={{ background: bg }}>
+                      <div className="dd-ico" style={{ background: bg, color: fg }}>
                         <Icon size={20} />
                       </div>
                       <div className="dd-tag">{p.tag}</div>

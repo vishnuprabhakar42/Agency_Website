@@ -16,7 +16,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ maxWidth: '36ch', fontSize: 15 }}>
-              Products and custom software that take the manual work out of sales, HR and operations, built in India.
+              Products and custom software that take the manual work out of sales, HR and gym operations, built in India.
             </p>
             <div style={{ marginTop: 22, display: 'grid', gap: 4, fontSize: 14.5 }}>
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
@@ -45,6 +45,7 @@ export default function Footer() {
             <Link href="/industries#real-estate">Real estate</Link>
             <Link href="/industries#hr">Businesses of every size</Link>
             <Link href="/industries#insurance">Insurance brokers</Link>
+            <Link href="/industries#gyms">Gyms &amp; fitness chains</Link>
             <Link href="/services">Custom software &amp; AI</Link>
           </div>
           <div>
