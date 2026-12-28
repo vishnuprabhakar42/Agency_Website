@@ -6,6 +6,7 @@ import { Arrow, Check } from './Icons';
 const NEEDS = [
   ['leads', 'Lead Management System'],
   ['hr', 'HRMS & Payroll'],
+  ['gym', 'Gym Management System'],
   ['insurance', 'Insurance CRM & bots'],
   ['software', 'Custom software'],
   ['ai', 'AI & automation'],

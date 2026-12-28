@@ -4,15 +4,18 @@ import HeroTilt from '@/components/HeroTilt';
 import CountUp from '@/components/CountUp';
 import Manifesto from '@/components/Manifesto';
 import ProductStory from '@/components/ProductStory';
+import GymClients from '@/components/GymClients';
+import { OwnerScreen } from '@/components/GymRoles';
 import LeakPipe from '@/components/LeakPipe';
 import { CtaFinal, SectionHead } from '@/components/Blocks';
 import {
   Arrow, ArrowUR, Bell, Bot, Building, Calendar, Chart, Check, Clock, Code, Flow, Funnel,
   Home as HomeIco, Megaphone, Plug, Shield, Umbrella, Users, Wallet, Wrench, Sparkle,
+  Bag, Dumbbell, Mobile, Scan,
 } from '@/components/Icons';
 
 export const metadata = {
-  title: 'Go Unmanual: Lead Management for Real Estate, HRMS & Payroll',
+  title: 'Go Unmanual: Lead Management, HRMS & Payroll, Gym Management',
 };
 
 const SOURCES = ['Social media lead ads', 'Property portals & consolidators (API)', 'Website forms', 'Landing pages', 'Bulk import', 'Walk-ins', 'Channel partners', 'Referrals'];
@@ -31,9 +34,9 @@ export default function HomePage() {
         <div className="wrap" style={{ position: 'relative' }}>
           <div className="hero-top">
             <div>
-              <div className="status-pill intro">
-                <span className="sp-tag">NEW</span> Trusted by Opaks Realty, Gurugram
-              </div>
+              <Link href="/products/gym-management" className="status-pill intro">
+                <span className="sp-tag">NEW</span> Gym Management System <Arrow size={14} className="arr" />
+              </Link>
               <h1 className="display words">
                 <span className="w" style={{ '--i': 0 }}>Never</span> <span className="w" style={{ '--i': 1 }}>lose</span>{' '}
                 <span className="w" style={{ '--i': 2 }}>a</span>{' '}
@@ -46,8 +49,8 @@ export default function HomePage() {
             </div>
             <div className="hero-side">
               <p className="lede intro" style={{ '--d': '.55s' }}>
-                Two products that run the busiest parts of your business: a <b>Lead Management System</b> that stops real-estate lead
-                leakage, and an <b>HRMS</b> that handles payroll, attendance, compliance and staffing in one place.
+                Three products that run the busiest parts of your business: a <b>Lead Management System</b> for real estate, an{' '}
+                <b>HRMS</b> for payroll, attendance and compliance, and a <b>Gym Management System</b> for gyms and chains.
               </p>
               <div className="btn-row hero-ctas intro" style={{ '--d': '.68s' }}>
                 <Link href="/contact" className="btn">
@@ -114,7 +117,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="spot-grid">
             <div>
-              <div className="spot-num rv">PRODUCT 01 / 02</div>
+              <div className="spot-num rv">PRODUCT 01 / 03</div>
               <span className="eyebrow ember rv" style={{ marginTop: 22, '--d': '.04s' }}>
                 Lead Management System · Real estate
               </span>
@@ -170,7 +173,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="s-head">
             <div>
-              <div className="spot-num rv" style={{ color: 'var(--muted)' }}>PRODUCT 02 / 02</div>
+              <div className="spot-num rv" style={{ color: 'var(--muted)' }}>PRODUCT 02 / 03</div>
               <span className="eyebrow mint rv" style={{ marginTop: 22 }}>HRMS · Payroll · Compliance · Staffing</span>
               <h2 className="h2 rv" style={{ marginTop: 22, '--d': '.06s' }}>
                 From attendance to payslip to compliance, <span className="c-mint">under one roof.</span>
@@ -254,15 +257,56 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ============ PRODUCT 03: GYM ============ */}
+      <section className="section dark spot noise">
+        <div className="spot-glow" style={{ background: 'radial-gradient(closest-side, rgba(200,243,29,.17), transparent)', left: -320, top: -360 }} />
+        <div className="wrap" style={{ position: 'relative' }}>
+          <div className="spot-grid" style={{ alignItems: 'center' }}>
+            <div className="gy-home-screen rv"><OwnerScreen /></div>
+            <div>
+              <div className="spot-num rv">PRODUCT 03 / 03</div>
+              <h2 className="h2 rv" style={{ marginTop: 22, '--d': '.06s' }}>
+                Run the whole gym. <span className="c-volt">Open the next one.</span>
+              </h2>
+              <p className="lede rv" style={{ marginTop: 24, '--d': '.1s' }}>
+                Everything a gym needs to operate and grow, in one system, for one branch or many.
+              </p>
+              <div className="feat-list">
+                {[
+                  [Scan, 'Attendance and leads', 'Who came, who stopped coming, and every enquiry from Meta, WhatsApp and walk-ins.'],
+                  [Dumbbell, 'Trainers and exercise logs', 'Packages, workout plans and sessions the member confirms on their phone.'],
+                  [Bag, 'Your in-house store', 'Products, stock and sales for each branch, on the same bill as the membership.'],
+                  [Mobile, 'An app for members', 'Plan, bills, workouts, store and chat with their trainer.'],
+                ].map(([I, t, d], i) => (
+                  <div className="feat rv" key={t} style={{ '--d': `${0.05 * i}s` }}>
+                    <span className="feat-ico" style={{ color: 'var(--volt)' }}><I size={20} /></span>
+                    <div>
+                      <h4>{t}</h4>
+                      <p>{d}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="btn-row rv" style={{ marginTop: 36 }}>
+                <Link href="/products/gym-management" className="btn btn-volt">
+                  Explore Gym Management <Arrow size={16} className="arr" />
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="on-dark"><GymClients /></div>
+        </div>
+      </section>
+
       {/* ============ INDUSTRIES ============ */}
       <section className="section paper-2">
         <div className="wrap">
           <SectionHead
             eyebrow="Who we build for"
-            title={<>Three industries come first. <span className="thin">Every business is welcome.</span></>}
-            lede="We go deep where the pain is sharpest and the problems repeat: leads that leak, payroll that never closes on time, and agent networks that run on WhatsApp and memory."
+            title={<>Four industries come first. <span className="thin">Every business is welcome.</span></>}
+            lede="We go deep where the pain is sharpest and the problems repeat: leads that leak, payroll that never closes on time, agent networks that run on WhatsApp, and gyms run from a register."
           />
-          <div className="ind-grid">
+          <div className="ind-grid four">
             {[
               {
                 id: 'real-estate', n: '01', I: HomeIco, bg: 'var(--ember)', title: 'Realtors & real-estate developers',
@@ -282,17 +326,23 @@ export default function HomePage() {
                 pts: ['AI-driven CRM for policies & renewals', 'Agent & POSP management', 'Process automation end to end', 'Bots that answer and qualify, 24×7'],
                 cta: 'AI CRM & bots',
               },
+              {
+                id: 'gyms', n: '04', I: Dumbbell, bg: 'var(--volt)', fg: 'var(--ink)', tick: 'var(--volt-ink)', title: 'Gyms & fitness chains',
+                d: 'Run the floor, the store and every branch from one place, and see where to grow next.',
+                pts: ['Attendance & renewals', 'Leads from Meta & WhatsApp', 'Trainers, store & member app', 'All branches in one view'],
+                cta: 'Gym Management',
+              },
             ].map((x, i) => (
               <Link href={`/industries#${x.id}`} className="ind rv" key={x.id} style={{ '--d': `${0.08 * i}s` }}>
                 <div className="ind-top">
-                  <span className="ind-ico" style={{ background: x.bg }}><x.I size={26} /></span>
+                  <span className="ind-ico" style={{ background: x.bg, color: x.fg }}><x.I size={26} /></span>
                   <span className="ind-n">{x.n}</span>
                 </div>
                 <h3>{x.title}</h3>
                 <p>{x.d}</p>
                 <ul>
                   {x.pts.map((p) => (
-                    <li key={p}><Check size={16} style={{ color: x.bg }} />{p}</li>
+                    <li key={p}><Check size={16} style={{ color: x.tick || x.bg }} />{p}</li>
                   ))}
                 </ul>
                 <div className="ind-foot">
@@ -359,7 +409,7 @@ export default function HomePage() {
               [<CountUp key="a" to={15} suffix="%" />, 'less lead leakage at Opaks Realty', 'ember'],
               [<CountUp key="b" to={30} suffix="+" />, 'projects delivered across India', ''],
               [<CountUp key="c" to={1.4} decimals={1} prefix="₹" suffix=" Cr" />, 'saved a year for an NBFC client', 'mint'],
-              [<CountUp key="d" to={2} />, 'products live, built in India', 'brand'],
+              [<CountUp key="d" to={3} />, 'products live, built in India', 'brand'],
             ].map(([v, k, tone], i) => (
               <div className={`sb rv ${tone}`} key={k} style={{ '--d': `${0.06 * i}s` }}>
                 <div className="sb-v">{v}</div>

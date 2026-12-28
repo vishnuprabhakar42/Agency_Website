@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { CtaFinal, Faq, SectionHead } from '@/components/Blocks';
-import { Arrow, Check, Home, Users } from '@/components/Icons';
+import { Arrow, Check, Dumbbell, Home, Users } from '@/components/Icons';
 
 export const metadata = {
   title: 'How We Engage: Products & Projects | Go Unmanual',
-  description: 'Subscribe to our Lead Management or HRMS products, or engage us for custom builds: free consultation, pilot, full build or retainer.',
+  description: 'Subscribe to our Lead Management, HRMS or Gym Management products, or engage us for custom builds: free consultation, pilot, full build or retainer.',
 };
 
 const MODELS = [
@@ -15,7 +15,7 @@ const MODELS = [
 ];
 
 const FAQ = [
-  ['How are the products priced?', 'The Lead Management System and the HRMS are priced on your team size and the modules you use. We share a clear quote after a short demo, with no hidden setup surprises.'],
+  ['How are the products priced?', 'The Lead Management System and the HRMS are priced on your team size and the modules you use. The Gym Management System is priced on your branches and modules. We share a clear quote after a short demo, with no hidden setup surprises.'],
   ['How long does a custom project take?', 'It depends on scope. A small app or automation often ships in 2–6 weeks, and a full product in a few months. Your proposal includes a fixed timeline, and we deliver on it.'],
   ['Do we have to replace our existing systems?', 'No. We build around what you already use, like Tally, Zoho, your CRM, ERP or spreadsheets, and connect to them through APIs and integrations.'],
   ['Who owns the code on a custom build?', 'You do, 100%. All source code, IP and accounts are handed over to you on delivery.'],
@@ -39,22 +39,23 @@ export default function PricingPage() {
 
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="grid-2">
+          <div className="grid-3">
             {[
               [Home, 'var(--ember)', 'btn-ember', 'Lead Management System', 'For realtors & developers', ['Meta Ads & consolidator API capture', 'Follow-up tracking & escalations', 'Leakage & agent reports', 'Onboarding & data import'], '/contact?need=leads'],
               [Users, 'var(--mint)', 'btn-mint', 'HRMS, Payroll & Compliance', 'For businesses of every size', ['Payroll, attendance & leave', 'PF, ESI, PT, TDS, LWF', 'Core HR & staffing', 'Migration & parallel run'], '/contact?need=hr'],
+              [Dumbbell, 'var(--volt)', 'btn-volt', 'Gym Management System', 'For gyms & chains', ['Attendance, leads & billing', 'Trainers & exercise logs', 'Store & member app', 'Multi-branch owner view'], '/contact?need=gym'],
             ].map(([I, c, b, t, s, pts, href]) => (
-              <div className="tile rv" key={t} style={{ padding: 'clamp(24px,3vw,40px)', display: 'flex', flexDirection: 'column' }}>
-                <span className="ind-ico" style={{ background: c, marginBottom: 28 }}><I size={24} /></span>
+              <div className="tile rv" key={t} style={{ padding: 'clamp(24px,2.4vw,34px)', display: 'flex', flexDirection: 'column' }}>
+                <span className="ind-ico" style={{ background: c, color: b === 'btn-volt' ? 'var(--ink)' : '#fff', marginBottom: 28 }}><I size={24} /></span>
                 <div className="t-k">{s}</div>
                 <h3>{t}</h3>
                 <ul className="tick-list" style={{ marginBottom: 32 }}>
-                  {pts.map((p) => <li key={p}><Check size={18} style={{ color: c }} />{p}</li>)}
+                  {pts.map((p) => <li key={p}><Check size={18} style={{ color: b === 'btn-volt' ? 'var(--volt-ink)' : c }} />{p}</li>)}
                 </ul>
                 <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', paddingTop: 24, borderTop: '1px solid var(--line)' }}>
                   <div>
                     <div style={{ fontWeight: 600, fontSize: 18 }}>Subscription</div>
-                    <div className="small">priced on team size</div>
+                    <div className="small">priced on {b === 'btn-volt' ? 'branches' : 'team size'}</div>
                   </div>
                   <Link href={href} className={`btn ${b}`}>Get pricing <Arrow size={16} className="arr" /></Link>
                 </div>

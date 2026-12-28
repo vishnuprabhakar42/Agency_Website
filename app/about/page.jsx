@@ -19,7 +19,7 @@ export default function AboutPage() {
           </h1>
           <p className="lede rv" style={{ '--d': '.12s' }}>
             We started by building custom software for Indian businesses. We kept seeing the same expensive problems: leads leaking out
-            of sales teams, and HR teams buried under payroll and compliance. So we turned those fixes into products.
+            of sales teams, HR teams buried under payroll and compliance, and gyms run from registers. So we turned those fixes into products.
           </p>
         </div>
       </section>
@@ -45,13 +45,13 @@ export default function AboutPage() {
       <section className="section dark spot noise">
         <div className="dot-grid" />
         <div className="wrap" style={{ position: 'relative' }}>
-          <SectionHead eyebrow="Timeline" tone="brand" title={<>From a small team <span className="thin">to two products.</span></>} />
+          <SectionHead eyebrow="Timeline" tone="brand" title={<>From a small team <span className="thin">to three products.</span></>} />
           <div className="grid-4">
             {[
               ['2023', 'Go Unmanual started', 'A small team of engineers, tired of slow, overpriced software projects.'],
               ['2024', 'First clients shipped', 'Custom apps and automations, delivered on time for Indian businesses.'],
               ['2025', 'AI & growth added', 'AI agents, dashboards and digital marketing, all under one roof.'],
-              ['Today', 'Two products live', 'Lead Management for real estate and HRMS & Payroll, with Opaks Realty among our clients.'],
+              ['Today', 'Three products live', 'Lead Management, HRMS & Payroll and Gym Management, used by Opaks Realty, Spartans Gym and Level Up Gym.'],
             ].map(([y, t, d], i) => (
               <div key={y} className="rv" style={{ '--d': `${0.06 * i}s`, borderTop: '1px solid var(--d-line-2)', paddingTop: 22 }}>
                 <div style={{ fontFamily: 'var(--display)', fontSize: 44, fontWeight: 600, letterSpacing: '-.04em', color: i === 3 ? 'var(--brand-2)' : '#fff' }}>{y}</div>

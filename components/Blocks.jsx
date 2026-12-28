@@ -11,7 +11,7 @@ export function CtaFinal({
       business <span className="ital c-brand">unmanual.</span>
     </>
   ),
-  lede = 'Book a 30-minute demo of either product, or tell us what you want built. You will hear back within one business day.',
+  lede = 'Book a 30-minute demo of any product, or tell us what you want built. You will hear back within one business day.',
 }) {
   return (
     <section className="section dark cta-final noise">
@@ -70,7 +70,7 @@ export function SectionHead({ eyebrow, tone = '', title, lede, center }) {
   return (
     <div className={`s-head${center ? ' center' : ''}`}>
       <div>
-        <span className={`eyebrow ${tone} rv`}>{eyebrow}</span>
+        {eyebrow && <span className={`eyebrow ${tone} rv`}>{eyebrow}</span>}
         <h2 className="h2 rv" style={{ '--d': '.06s' }}>
           {title}
         </h2>

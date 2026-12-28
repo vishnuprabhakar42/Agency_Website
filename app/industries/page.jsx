@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { CtaFinal, SectionHead } from '@/components/Blocks';
-import { Arrow, Bot, Building, Check, Home, Umbrella, Users, Flow, Chart, Doc, Bell } from '@/components/Icons';
+import { Arrow, Bot, Building, Check, Home, Umbrella, Users, Flow, Chart, Doc, Bell, Bag, Dumbbell, Mobile } from '@/components/Icons';
 
 export const metadata = {
-  title: 'Industries: Real Estate, HR & Payroll, Insurance | Go Unmanual',
+  title: 'Industries: Real Estate, HR & Payroll, Insurance, Gyms | Go Unmanual',
   description:
-    'Lead management for realtors, HRMS and payroll for businesses of every size, and AI-driven CRM, agent management and bots for insurance brokers and consolidators.',
+    'Lead management for realtors, HRMS and payroll for businesses of every size, AI-driven CRM and bots for insurance brokers and consolidators, and gym management for single gyms and chains.',
 };
+
+// Volt is a light colour, so icons on it are dark.
+const on = (tone) => (tone === 'volt' ? 'var(--ink)' : '#fff');
 
 function Industry({ id, n, tone, I, eyebrow, title, lede, pains, gets, cta, href, dark, extra }) {
   return (
@@ -16,8 +19,8 @@ function Industry({ id, n, tone, I, eyebrow, title, lede, pains, gets, cta, href
         <div className="spot-grid">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }} className="rv">
-              <span className="ind-ico" style={{ background: `var(--${tone})` }}><I size={26} /></span>
-              <span className="spot-num" style={{ color: dark ? undefined : 'var(--muted)' }}>INDUSTRY {n} / 03</span>
+              <span className="ind-ico" style={{ background: `var(--${tone})`, color: on(tone) }}><I size={26} /></span>
+              <span className="spot-num" style={{ color: dark ? undefined : 'var(--muted)' }}>INDUSTRY {n} / 04</span>
             </div>
             <span className={`eyebrow ${tone} rv`} style={{ marginTop: 28 }}>{eyebrow}</span>
             <h2 className="h2 rv" style={{ marginTop: 20 }}>{title}</h2>
@@ -44,7 +47,7 @@ function Industry({ id, n, tone, I, eyebrow, title, lede, pains, gets, cta, href
               <div style={{ display: 'grid', gap: 10 }}>
                 {gets.map(([GI, t, d]) => (
                   <div key={t} style={{ display: 'grid', gridTemplateColumns: '40px 1fr', gap: 14, padding: 14, borderRadius: 14, background: dark ? 'rgba(255,255,255,.05)' : 'var(--paper)' }}>
-                    <span className="feat-ico" style={{ width: 40, height: 40, background: `var(--${tone})`, color: '#fff' }}><GI size={18} /></span>
+                    <span className="feat-ico" style={{ width: 40, height: 40, background: `var(--${tone})`, color: on(tone) }}><GI size={18} /></span>
                     <div>
                       <div style={{ fontWeight: 600, fontSize: 15, color: dark ? '#fff' : 'var(--ink)' }}>{t}</div>
                       <div style={{ fontSize: 14, color: dark ? 'var(--d-text)' : 'var(--text)', marginTop: 2 }}>{d}</div>
@@ -69,16 +72,17 @@ export default function IndustriesPage() {
         <div className="wrap" style={{ position: 'relative' }}>
           <span className="eyebrow rv">Industries</span>
           <h1 className="display rv" style={{ marginTop: 22, '--d': '.06s' }}>
-            Deep in three industries. <span className="thin">Useful in all of them.</span>
+            Deep in four industries. <span className="thin">Useful in all of them.</span>
           </h1>
           <p className="lede rv" style={{ '--d': '.12s' }}>
-            We focus where we have built real products and seen real results: real estate, HR and payroll, and insurance distribution.
+            We focus where we have built real products and seen real results: real estate, HR and payroll, insurance distribution, and gyms.
             The same team also builds for every other industry.
           </p>
           <div className="also rv" style={{ marginTop: 36 }}>
             <a href="#real-estate" className="chip" style={{ height: 40, padding: '0 16px', fontSize: 14.5 }}><span className="dot" style={{ color: 'var(--ember)' }} /> Real estate</a>
             <a href="#hr" className="chip" style={{ height: 40, padding: '0 16px', fontSize: 14.5 }}><span className="dot" style={{ color: 'var(--mint)' }} /> Every business with a payroll</a>
             <a href="#insurance" className="chip" style={{ height: 40, padding: '0 16px', fontSize: 14.5 }}><span className="dot" style={{ color: 'var(--violet)' }} /> Insurance brokers &amp; consolidators</a>
+            <a href="#gyms" className="chip" style={{ height: 40, padding: '0 16px', fontSize: 14.5 }}><span className="dot" style={{ color: 'var(--volt-ink)' }} /> Gyms &amp; fitness chains</a>
             <a href="#others" className="chip" style={{ height: 40, padding: '0 16px', fontSize: 14.5 }}>Everyone else</a>
           </div>
         </div>
@@ -146,6 +150,24 @@ export default function IndustriesPage() {
         ]}
         cta="Talk to us about insurance"
         href="/contact?need=insurance"
+      />
+
+      <Industry
+        id="gyms"
+        n="04"
+        tone="volt"
+        I={Dumbbell}
+        eyebrow="Single gyms & multi-branch chains"
+        title={<>The whole gym in one system, <span className="c-volt">branch after branch.</span></>}
+        lede="A gym is a sales team, a training floor, a shop and a community at once, and most run each part on a different register or app. Our Gym Management System brings them together, and is in daily use at Spartans Gym and Level Up Gym."
+        pains={['Renewals remembered only after the plan has ended', 'Members who stop coming, and nobody notices', 'Trainer sessions and pay argued about every month', 'Store stock and cash that never quite match']}
+        gets={[
+          [Chart, 'Attendance, leads & billing', 'Check-ins, Meta and WhatsApp enquiries, plans and dues'],
+          [Mobile, 'Trainers & member app', 'Workout plans, exercise logs and confirmed sessions'],
+          [Bag, 'Store & branches', 'Stock and sales per branch, with one owner view'],
+        ]}
+        cta="See Gym Management"
+        href="/products/gym-management"
       />
 
       <section id="others" className="section paper-2" style={{ scrollMarginTop: 80 }}>

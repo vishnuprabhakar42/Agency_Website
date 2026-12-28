@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { CtaFinal, SectionHead } from '@/components/Blocks';
-import { Arrow, Bot, Chart, Code, Flow, Megaphone, Wrench, Home, Users } from '@/components/Icons';
+import { Arrow, Bot, Chart, Code, Flow, Megaphone, Wrench, Home, Users, Dumbbell } from '@/components/Icons';
 
 export const metadata = {
   title: 'Services: AI, Custom Software, Automation | Go Unmanual',
   description:
-    'Alongside our Lead Management and HRMS products, we build AI agents and chatbots, custom software, process automation, dashboards and digital marketing, delivered on time.',
+    'Alongside our Lead Management, HRMS and Gym Management products, we build AI agents and chatbots, custom software, process automation, dashboards and digital marketing, delivered on time.',
 };
 
 const SERVICES = [
@@ -70,13 +70,14 @@ export default function ServicesPage() {
 
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="grid-2">
+          <div className="grid-3">
             {[
               ['/products/lead-management', Home, 'var(--ember)', 'Product', 'Lead Management System', 'For real estate: no more lead leakage.'],
               ['/products/hrms-payroll', Users, 'var(--mint)', 'Product', 'HRMS, Payroll & Compliance', 'For every business that runs payroll.'],
+              ['/products/gym-management', Dumbbell, 'var(--volt)', 'Product', 'Gym Management System', 'For single gyms and chains.'],
             ].map(([href, I, c, k, t, d]) => (
               <Link href={href} key={href} className="tile ink rv" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-                <span className="ind-ico" style={{ background: c, flex: 'none' }}><I size={24} /></span>
+                <span className="ind-ico" style={{ background: c, color: c === 'var(--volt)' ? 'var(--ink)' : '#fff', flex: 'none' }}><I size={24} /></span>
                 <div style={{ flex: 1 }}>
                   <div className="t-k" style={{ marginBottom: 4 }}>{k}</div>
                   <div style={{ fontWeight: 600, fontSize: 19, color: '#fff' }}>{t}</div>
